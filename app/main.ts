@@ -1,5 +1,7 @@
 import fs from "fs";
 
+import lex from "./lexer.js";
+
 const args: string[] = process.argv.slice(2); // Skip the first two arguments (node path and script path)
 
 if (args.length < 2) {
@@ -19,11 +21,13 @@ console.error("Logs from your program will appear here!");
 
 const filename: string = args[1];
 
-
 const fileContent: string = fs.readFileSync(filename, "utf8");
 
 if (fileContent.length !== 0) {
-  throw new Error("Scanner not implemented");
+  let tokens = lex(fileContent);
+  for(const t of tokens) {
+    t.print();
+  }
 } else {
   console.log("EOF  null");
 }
