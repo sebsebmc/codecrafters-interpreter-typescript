@@ -14,7 +14,7 @@ export default function lex(input:string): Token[] {
                 tokens.push(new Token("LEFT_BRACE", "{"));
                 break;
             case '}':
-                tokens.push(new Token("LEFT_BRACE", "{"));
+                tokens.push(new Token("RIGHT_BRACE", "}"));
                 break;
             default:
                 break;
