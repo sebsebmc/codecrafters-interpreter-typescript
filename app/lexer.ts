@@ -10,6 +10,12 @@ export default function lex(input:string): Token[] {
             case ')':
                 tokens.push(new Token("RIGHT_PAREN", ")"));
                 break;
+            case '{':
+                tokens.push(new Token("LEFT_BRACE", "{"));
+                break;
+            case '}':
+                tokens.push(new Token("LEFT_BRACE", "{"));
+                break;
             default:
                 break;
         }
