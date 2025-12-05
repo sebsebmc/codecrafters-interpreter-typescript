@@ -3,7 +3,8 @@ import {Token, TokenType} from './token.js'
 export default function lex(input:string): {tokens: Token[], errors: boolean} {
     let lineNo = 1;
     let errors = false;
-    let tokens = [];
+    let tokens: Token[] = [];
+    let equalFlag = false;
     for(const c of input) {
         switch (c) {
             case '(':
@@ -35,6 +36,17 @@ export default function lex(input:string): {tokens: Token[], errors: boolean} {
                 break;
             case ';':
                 tokens.push(new Token(TokenType.SEMICOLON, ';'));
+                break;
+            case '=':
+                const prev = tokens.pop();
+                if(prev?.name == TokenType.EQUAL) {
+                    tokens.push(new Token(TokenType.EQUAL_EQUAL, "=="));
+                }else {
+                    if(prev) {
+                        tokens.push(prev);
+                    }
+                    tokens.push(new Token(TokenType.EQUAL, "="));
+                }
                 break;
             case '\n':
                 lineNo += 1;

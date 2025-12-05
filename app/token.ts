@@ -25,6 +25,8 @@ export enum TokenType {
 	RIGHT_PAREN ,
 	LEFT_BRACE ,
 	RIGHT_BRACE ,
+    EQUAL,
+    EQUAL_EQUAL
 }
 
 const tokenName = [
@@ -39,7 +41,9 @@ const tokenName = [
     "LEFT_PAREN",
     "RIGHT_PAREN",
     "LEFT_BRACE",
-    "RIGHT_BRACE"] as const;
+    "RIGHT_BRACE",
+"EQUAL",
+"EQUAL_EQUAL",] as const;
 
 const tokenStr = [
  "",
@@ -54,4 +58,6 @@ const tokenStr = [
 ")",
 "{",
 "}",
+"=",
+"==",
 ] as const;
