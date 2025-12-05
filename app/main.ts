@@ -32,4 +32,6 @@ if (fileContent.length !== 0) {
   if(errors){
     exit(65);
   }
+} else {
+  console.log("EOF  null")
 }
