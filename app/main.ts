@@ -1,6 +1,7 @@
 import fs from "fs";
 
 import lex from "./lexer.js";
+import { exit } from "process";
 
 const args: string[] = process.argv.slice(2); // Skip the first two arguments (node path and script path)
 
@@ -24,10 +25,11 @@ const filename: string = args[1];
 const fileContent: string = fs.readFileSync(filename, "utf8");
 
 if (fileContent.length !== 0) {
-  let tokens = lex(fileContent);
+  let {tokens, errors}  = lex(fileContent);
   for(const t of tokens) {
     t.print();
   }
-} else {
-  console.log("EOF  null");
+  if(errors){
+    exit(65);
+  }
 }

@@ -1,6 +1,8 @@
 import {Token, TokenType} from './token.js'
 
-export default function lex(input:string): Token[] {
+export default function lex(input:string): {tokens: Token[], errors: boolean} {
+    let lineNo = 0;
+    let errors = false;
     let tokens = [];
     for(const c of input) {
         switch (c) {
@@ -34,10 +36,15 @@ export default function lex(input:string): Token[] {
             case ';':
                 tokens.push(new Token(TokenType.SEMICOLON, ';'));
                 break;
+            case '\n':
+                lineNo += 1;
+                break;
             default:
+                errors = true;
+                console.error(`[line ${lineNo}] Unexpected character: ${c}`);
                 break;
         }
     }
     tokens.push(new Token(TokenType.EOF, ""));
-    return tokens;
+    return {tokens, errors};
 }
