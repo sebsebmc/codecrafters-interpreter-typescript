@@ -79,6 +79,10 @@ outer:
             case '\n':
                 lineNo += 1;
                 break;
+            case ' ':
+            case "\t":
+                tokens.push(new Token(TokenType.NULL, ""));
+                break;
             default:
                 errors = true;
                 console.error(`[line ${lineNo}] Error: Unexpected character: ${c}`);
