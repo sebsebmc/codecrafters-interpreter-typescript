@@ -60,6 +60,7 @@ export default function lex(input:string): {tokens: Token[], errors: boolean} {
                 if(prev?.name == TokenType.SLASH) {
                     // We need to read to the end of the line
                     comment = true;
+                    continue;
                 }
                 if(prev){
                     tokens.push(prev);
