@@ -78,7 +78,6 @@ outer:
             }
             case '\n':
                 lineNo += 1;
-                break;
             case ' ':
             case "\t":
                 tokens.push(new Token(TokenType.NULL, ""));
