@@ -5,6 +5,7 @@ export default function lex(input:string): {tokens: Token[], errors: boolean} {
     let errors = false;
     let tokens: Token[] = [];
     let equalFlag = false;
+outer:
     for(const c of input) {
         switch (c) {
             case '(':
@@ -49,7 +50,7 @@ export default function lex(input:string): {tokens: Token[], errors: boolean} {
             case '/':
                 let prev = tokens.pop();
                 if(prev?.name == TokenType.SLASH) {
-                    return {tokens, errors};
+                    break outer;
                 }
                 tokens.push(new Token(TokenType.SLASH, "/"));
                 break;
