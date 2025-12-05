@@ -47,8 +47,8 @@ outer:
             case '>':
                 tokens.push(new Token(TokenType.GREATER, ">"));
                 break;
-            case '/':
-                let prev = tokens.pop();
+            case '/': {
+                const prev = tokens.pop();
                 if(prev?.name == TokenType.SLASH) {
                     break outer;
                 }
@@ -57,8 +57,9 @@ outer:
                 }
                 tokens.push(new Token(TokenType.SLASH, "/"));
                 break;
-            case '=':
-                prev = tokens.pop();
+            }
+            case '=': {
+                const prev = tokens.pop();
                 if(prev?.name == TokenType.EQUAL) {
                     tokens.push(new Token(TokenType.EQUAL_EQUAL, "=="));
                 }else if(prev?.name == TokenType.BANG){
@@ -74,6 +75,7 @@ outer:
                     tokens.push(new Token(TokenType.EQUAL, "="));
                 }
                 break;
+            }
             case '\n':
                 lineNo += 1;
                 break;
