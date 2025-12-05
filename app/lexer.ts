@@ -42,12 +42,19 @@ export default function lex(input:string): {tokens: Token[], errors: boolean} {
                 break;
             case '<':
                 tokens.push(new Token(TokenType.LESS, "<"));
-                break
+                break;
             case '>':
                 tokens.push(new Token(TokenType.GREATER, ">"));
-                break
+                break;
+            case '/':
+                let prev = tokens.pop();
+                if(prev?.name == TokenType.SLASH) {
+                    return {tokens, errors};
+                }
+                tokens.push(new Token(TokenType.SLASH, "/"));
+                break;
             case '=':
-                const prev = tokens.pop();
+                prev = tokens.pop();
                 if(prev?.name == TokenType.EQUAL) {
                     tokens.push(new Token(TokenType.EQUAL_EQUAL, "=="));
                 }else if(prev?.name == TokenType.BANG){

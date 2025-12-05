@@ -48,14 +48,15 @@ const tokenName = [
     "RIGHT_PAREN",
     "LEFT_BRACE",
     "RIGHT_BRACE",
-"EQUAL",
-"EQUAL_EQUAL",
-"BANG",
-"BANG_EQUAL",
-"LESS",
-"LESS_EQUAL",
-"GREATER",
-"GREATER_EQUAL",] as const;
+    "EQUAL",
+    "EQUAL_EQUAL",
+    "BANG",
+    "BANG_EQUAL",
+    "LESS",
+    "LESS_EQUAL",
+    "GREATER",
+    "GREATER_EQUAL",
+] as const;
 
 const tokenStr = [
  "",
@@ -78,4 +79,5 @@ const tokenStr = [
 "<=",
 ">",
 ">=",
+
 ] as const;
