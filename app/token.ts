@@ -8,12 +8,15 @@ export class Token {
     }
 
     print() {
-        console.log(tokenName[this.name], this.val, "null");
+        if(this.name != TokenType.NULL) {
+            console.log(tokenName[this.name], this.val, "null");
+        }
     }
 }
 
 export enum TokenType {
     EOF,
+    NULL,
 	COMMA ,
 	DOT ,
 	MINUS ,
@@ -37,6 +40,7 @@ export enum TokenType {
 
 const tokenName = [
     "EOF",
+    "NULL",
     "COMMA",
     "DOT",
     "MINUS",
@@ -59,6 +63,7 @@ const tokenName = [
 ] as const;
 
 const tokenStr = [
+ "",
  "",
 ",",
 ".",

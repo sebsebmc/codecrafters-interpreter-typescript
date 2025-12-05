@@ -82,6 +82,7 @@ outer:
             default:
                 errors = true;
                 console.error(`[line ${lineNo}] Error: Unexpected character: ${c}`);
+                tokens.push(new Token(TokenType.NULL, ""));
                 break;
         }
     }
