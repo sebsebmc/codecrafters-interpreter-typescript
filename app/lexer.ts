@@ -5,8 +5,16 @@ export default function lex(input:string): {tokens: Token[], errors: boolean} {
     let errors = false;
     let tokens: Token[] = [];
     let equalFlag = false;
-outer:
+    let comment = false;
+
     for(const c of input) {
+        if(comment) {
+            if(c == '\n') {
+                lineNo += 1;
+                comment = false;
+            }
+            continue;
+        }
         switch (c) {
             case '(':
                 tokens.push(new Token(TokenType.LEFT_PAREN, "("));
@@ -50,7 +58,8 @@ outer:
             case '/': {
                 const prev = tokens.pop();
                 if(prev?.name == TokenType.SLASH) {
-                    break outer;
+                    // We need to read to the end of the line
+                    comment = true;
                 }
                 if(prev){
                     tokens.push(prev);
