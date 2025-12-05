@@ -1,7 +1,7 @@
 import {Token, TokenType} from './token.js'
 
 export default function lex(input:string): {tokens: Token[], errors: boolean} {
-    let lineNo = 0;
+    let lineNo = 1;
     let errors = false;
     let tokens = [];
     for(const c of input) {
