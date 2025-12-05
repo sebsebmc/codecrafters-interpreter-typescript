@@ -41,7 +41,7 @@ export default function lex(input:string): {tokens: Token[], errors: boolean} {
                 break;
             default:
                 errors = true;
-                console.error(`[line ${lineNo}] Unexpected character: ${c}`);
+                console.error(`[line ${lineNo}] Error: Unexpected character: ${c}`);
                 break;
         }
     }
