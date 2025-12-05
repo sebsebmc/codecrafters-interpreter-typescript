@@ -52,6 +52,9 @@ outer:
                 if(prev?.name == TokenType.SLASH) {
                     break outer;
                 }
+                if(prev){
+                    tokens.push(prev);
+                }
                 tokens.push(new Token(TokenType.SLASH, "/"));
                 break;
             case '=':
