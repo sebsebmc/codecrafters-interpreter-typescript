@@ -29,6 +29,10 @@ export enum TokenType {
     EQUAL_EQUAL,
     BANG,
     BANG_EQUAL,
+    LESS,
+    LESS_EQUAL,
+    GREATER,
+    GREATER_EQUAL,
 }
 
 const tokenName = [
@@ -47,7 +51,11 @@ const tokenName = [
 "EQUAL",
 "EQUAL_EQUAL",
 "BANG",
-"BANG_EQUAL"] as const;
+"BANG_EQUAL",
+"LESS",
+"LESS_EQUAL",
+"GREATER",
+"GREATER_EQUAL",] as const;
 
 const tokenStr = [
  "",
@@ -66,4 +74,8 @@ const tokenStr = [
 "==",
 "!",
 "!=",
+"<",
+"<=",
+">",
+">=",
 ] as const;
