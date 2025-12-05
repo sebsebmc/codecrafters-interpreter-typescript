@@ -37,10 +37,15 @@ export default function lex(input:string): {tokens: Token[], errors: boolean} {
             case ';':
                 tokens.push(new Token(TokenType.SEMICOLON, ';'));
                 break;
+            case '!':
+                tokens.push(new Token(TokenType.BANG, '!'));
+                break;
             case '=':
                 const prev = tokens.pop();
                 if(prev?.name == TokenType.EQUAL) {
                     tokens.push(new Token(TokenType.EQUAL_EQUAL, "=="));
+                }else if(prev?.name == TokenType.BANG){
+                    tokens.push(new Token(TokenType.BANG_EQUAL, "!="))
                 }else {
                     if(prev) {
                         tokens.push(prev);
