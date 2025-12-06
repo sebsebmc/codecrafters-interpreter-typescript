@@ -108,7 +108,7 @@ export default function lex(input:string): {tokens: Token[], errors: boolean} {
                 if(/\d/.test(c)) {
                     let num = readNumber(input.slice(i));
                     tokens.push(new Token(TokenType.NUMBER, num, parseFloat(num)));
-                    i += num.length;
+                    i += num.length-1;
                     break;
                 }
                 errors = true;
