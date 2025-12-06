@@ -113,6 +113,9 @@ export default function lex(input:string): {tokens: Token[], errors: boolean} {
                 }
                 if(/[a-zA-Z_]/.test(c)) {
                     let id = readIdentifier(input.slice(i));
+                    if(keywords.has(id)){
+                        tokens.push(new Token(keywords.get(id)!, id));
+                    }
                     tokens.push(new Token(TokenType.IDENTIFIER, id));
                     i += id.length -1;
                     break;
@@ -126,6 +129,8 @@ export default function lex(input:string): {tokens: Token[], errors: boolean} {
     tokens.push(new Token(TokenType.EOF, ""));
     return {tokens, errors};
 }
+
+const keywords = new Map([["and",TokenType.AND], ["class",TokenType.CLASS], ["else",TokenType.ELSE], ["false",TokenType.FALSE], ["for",TokenType.FOR], ["fun",TokenType.FUN], ["if",TokenType.IF], ["nil",TokenType.NIL], ["or",TokenType.OR], ["print",TokenType.PRINT], ["return",TokenType.RETURN], ["super",TokenType.SUPER], ["this",TokenType.THIS], ["true",TokenType.TRUE], ["var",TokenType.VAR], ["while",TokenType.WHILE]]);
 
 function readString(input: string): { length: number, str: string } {
     for(let i = 1; i < input.length; i++) {

@@ -14,7 +14,7 @@ export class Token {
             if(this.name == TokenType.NUMBER){
                 console.log(tokenName[this.name], this.val, (this.literal as Number).toLocaleString("en-EN", {useGrouping:false, minimumFractionDigits: 1, maximumFractionDigits:10}))
             }else {
-            console.log(tokenName[this.name], this.val, this.literal ?  this.literal : "null");
+                console.log(tokenName[this.name], this.val, this.literal ?  this.literal : "null");
             }
         }
     }
@@ -45,6 +45,22 @@ export enum TokenType {
     STRING,
     NUMBER,
     IDENTIFIER,
+    AND,
+    CLASS,
+    ELSE,
+    FALSE,
+    FOR,
+    FUN,
+    IF,
+    NIL,
+    OR,
+    PRINT,
+    RETURN,
+    SUPER,
+    THIS,
+    TRUE,
+    VAR,
+    WHILE,
 }
 
 const tokenName = [
@@ -72,6 +88,22 @@ const tokenName = [
     "STRING",
     "NUMBER",
     "IDENTIFIER",
+    "AND", 
+    "CLASS", 
+    "ELSE", 
+    "FALSE", 
+    "FOR", 
+    "FUN", 
+    "IF", 
+    "NIL", 
+    "OR", 
+    "PRINT", 
+    "RETURN", 
+    "SUPER", 
+    "THIS", 
+    "TRUE", 
+    "VAR", 
+    "WHILE"
 ] as const;
 
 const tokenStr = [
