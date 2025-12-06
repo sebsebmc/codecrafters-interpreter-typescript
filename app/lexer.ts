@@ -111,6 +111,12 @@ export default function lex(input:string): {tokens: Token[], errors: boolean} {
                     i += num.length-1;
                     break;
                 }
+                if(/[a-zA-Z_]/.test(c)) {
+                    let id = readIdentifier(input.slice(i));
+                    tokens.push(new Token(TokenType.IDENTIFIER, id));
+                    i += id.length -1;
+                    break;
+                }
                 errors = true;
                 console.error(`[line ${lineNo}] Error: Unexpected character: ${c}`);
                 tokens.push(new Token(TokenType.NULL, ""));
@@ -135,5 +141,10 @@ function readString(input: string): { length: number, str: string } {
 
 function readNumber(input: string): string {
     let matches = /^(\d+\.?\d*)/.exec(input);
-    return matches![0];
+    return matches![1];
+}
+
+function readIdentifier(input:string): string {
+    let matches = /^([a-zA-Z_][a-zA-Z_\d]*)/.exec(input);
+    return matches![1];
 }

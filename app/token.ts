@@ -44,6 +44,7 @@ export enum TokenType {
     GREATER_EQUAL,
     STRING,
     NUMBER,
+    IDENTIFIER,
 }
 
 const tokenName = [
@@ -70,6 +71,7 @@ const tokenName = [
     "GREATER_EQUAL",
     "STRING",
     "NUMBER",
+    "IDENTIFIER",
 ] as const;
 
 const tokenStr = [
@@ -94,6 +96,7 @@ const tokenStr = [
 "<=",
 ">",
 ">=",
+"",
 "",
 "",
 ] as const;
