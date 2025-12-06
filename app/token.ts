@@ -6,7 +6,7 @@ export class Token {
     constructor(name: TokenType, val: string, literal?: any) {
         this.name = name
         this.val = val
-        this.literal = literal ? literal : null;
+        this.literal = literal;
     }
 
     print() {
