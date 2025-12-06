@@ -108,6 +108,7 @@ export default function lex(input:string): {tokens: Token[], errors: boolean} {
                 if(/\d/.test(c)) {
                     let num = readNumber(input.slice(i));
                     tokens.push(new Token(TokenType.NUMBER, num, parseFloat(num)));
+                    i += num.length;
                     break;
                 }
                 errors = true;
@@ -134,5 +135,5 @@ function readString(input: string): { length: number, str: string } {
 
 function readNumber(input: string): string {
     let matches = /^(\d+\.?\d*)/.exec(input);
-    return matches!.groups![0];
+    return matches![0];
 }
