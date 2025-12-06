@@ -12,7 +12,7 @@ export class Token {
     print() {
         if(this.name != TokenType.NULL) {
             if(this.name == TokenType.NUMBER){
-                console.log(tokenName[this.name], this.val, (this.literal as Number).toLocaleString("en-EN", {minimumFractionDigits: 1, maximumFractionDigits:10}))
+                console.log(tokenName[this.name], this.val, (this.literal as Number).toLocaleString("en-EN", {useGrouping:false, minimumFractionDigits: 1, maximumFractionDigits:10}))
             }else {
             console.log(tokenName[this.name], this.val, this.literal ?  this.literal : "null");
             }
