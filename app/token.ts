@@ -1,9 +1,9 @@
 export class Token {
     name: TokenType;
     val: string;
-    literal: string | null;
+    literal: any;
 
-    constructor(name: TokenType, val: string, literal?: string) {
+    constructor(name: TokenType, val: string, literal?: any) {
         this.name = name
         this.val = val
         this.literal = literal ? literal : null;
@@ -11,7 +11,11 @@ export class Token {
 
     print() {
         if(this.name != TokenType.NULL) {
+            if(this.name == TokenType.NUMBER){
+                console.log(tokenName[this.name], this.val, (this.literal as Number).toLocaleString("en-EN", {minimumFractionDigits: 1, maximumFractionDigits:10}))
+            }else {
             console.log(tokenName[this.name], this.val, this.literal ?  this.literal : "null");
+            }
         }
     }
 }
@@ -39,6 +43,7 @@ export enum TokenType {
     GREATER,
     GREATER_EQUAL,
     STRING,
+    NUMBER,
 }
 
 const tokenName = [
@@ -64,6 +69,7 @@ const tokenName = [
     "GREATER",
     "GREATER_EQUAL",
     "STRING",
+    "NUMBER",
 ] as const;
 
 const tokenStr = [
@@ -88,5 +94,6 @@ const tokenStr = [
 "<=",
 ">",
 ">=",
+"",
 "",
 ] as const;
