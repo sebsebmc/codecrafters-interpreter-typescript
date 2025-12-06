@@ -7,7 +7,8 @@ export default function lex(input:string): {tokens: Token[], errors: boolean} {
     let equalFlag = false;
     let comment = false;
 
-    for(const c of input) {
+    for(let i = 0; i < input.length; i++) {
+        const c = input[i];
         if(comment) {
             if(c == '\n') {
                 lineNo += 1;
@@ -68,6 +69,16 @@ export default function lex(input:string): {tokens: Token[], errors: boolean} {
                 tokens.push(new Token(TokenType.SLASH, "/"));
                 break;
             }
+            case '"':
+                let {str, length} = readString(input.slice(i));
+                if(length < 0) {
+                    console.error(`[line ${lineNo}] Error: Unterminated string`);
+                    i += str.length;
+                    break;
+                }
+                i += length;
+                tokens.push(new Token(TokenType.STRING, str, str.slice(1,-1)));
+                break;
             case '=': {
                 const prev = tokens.pop();
                 if(prev?.name == TokenType.EQUAL) {
@@ -102,3 +113,15 @@ export default function lex(input:string): {tokens: Token[], errors: boolean} {
     tokens.push(new Token(TokenType.EOF, ""));
     return {tokens, errors};
 }
+
+function readString(input: string): { length: number, str: string } {
+    for(let i = 1; i < input.length; i++) {
+        const c = input[i];
+        if(c == "\"") {
+            return {length: i, str: input.slice(0, i+1)};
+        } else if(c == "\n") {
+            break;
+        }
+    }
+    return {length: -1, str: input};
+} 
