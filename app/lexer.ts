@@ -73,6 +73,7 @@ export default function lex(input:string): {tokens: Token[], errors: boolean} {
                 let {str, length} = readString(input.slice(i));
                 if(length < 0) {
                     console.error(`[line ${lineNo}] Error: Unterminated string`);
+                    errors = true;
                     i += str.length;
                     break;
                 }
