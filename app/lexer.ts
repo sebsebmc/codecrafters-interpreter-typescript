@@ -115,8 +115,9 @@ export default function lex(input:string): {tokens: Token[], errors: boolean} {
                     let id = readIdentifier(input.slice(i));
                     if(keywords.has(id)){
                         tokens.push(new Token(keywords.get(id)!, id));
+                    } else {
+                        tokens.push(new Token(TokenType.IDENTIFIER, id));
                     }
-                    tokens.push(new Token(TokenType.IDENTIFIER, id));
                     i += id.length -1;
                     break;
                 }
