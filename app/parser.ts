@@ -53,6 +53,9 @@ export class Parser {
           continue;
         case TokenType.NUMBER:
         case TokenType.STRING:
+        case TokenType.TRUE:
+        case TokenType.FALSE:
+        case TokenType.NIL:
           return { kind: "literal", val: t.val, print: () => t.printValue() };
         case TokenType.LEFT_PAREN: {
           this.pos+=1;
