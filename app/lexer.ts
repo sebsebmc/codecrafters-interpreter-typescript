@@ -58,7 +58,7 @@ export default function lex(input:string): {tokens: Token[], errors: boolean} {
                 break;
             case '/': {
                 const prev = tokens.pop();
-                if(prev?.name == TokenType.SLASH) {
+                if(prev?.kind == TokenType.SLASH) {
                     // We need to read to the end of the line
                     comment = true;
                     continue;
@@ -82,13 +82,13 @@ export default function lex(input:string): {tokens: Token[], errors: boolean} {
                 break;
             case '=': {
                 const prev = tokens.pop();
-                if(prev?.name == TokenType.EQUAL) {
+                if(prev?.kind == TokenType.EQUAL) {
                     tokens.push(new Token(TokenType.EQUAL_EQUAL, "=="));
-                }else if(prev?.name == TokenType.BANG){
+                }else if(prev?.kind == TokenType.BANG){
                     tokens.push(new Token(TokenType.BANG_EQUAL, "!="))
-                }else if(prev?.name == TokenType.LESS){
+                }else if(prev?.kind == TokenType.LESS){
                     tokens.push(new Token(TokenType.LESS_EQUAL, "<="))
-                } else if(prev?.name == TokenType.GREATER){
+                } else if(prev?.kind == TokenType.GREATER){
                     tokens.push(new Token(TokenType.GREATER_EQUAL, ">="))
                 }else {
                     if(prev) {

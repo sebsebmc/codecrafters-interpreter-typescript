@@ -1,31 +1,31 @@
 import { printNumber } from "./util";
 
 export class Token {
-    name: TokenType;
+    kind: TokenType;
     val: string;
     literal: any;
 
-    constructor(name: TokenType, val: string, literal?: any) {
-        this.name = name
+    constructor(kind: TokenType, val: string, literal?: any) {
+        this.kind = kind
         this.val = val
         this.literal = literal;
     }
 
     print() {
-        if(this.name != TokenType.NULL) {
-            if(this.name == TokenType.NUMBER){
-                console.log(tokenName[this.name], this.val, printNumber(this.literal))
+        if(this.kind != TokenType.NULL) {
+            if(this.kind == TokenType.NUMBER){
+                console.log(tokenName[this.kind], this.val, printNumber(this.literal))
             }else {
-                console.log(tokenName[this.name], this.val, this.literal ?  this.literal : "null");
+                console.log(tokenName[this.kind], this.val, this.literal ?  this.literal : "null");
             }
         }
     }
 
     printValue():string {
-        if(this.name == TokenType.NULL) {
+        if(this.kind == TokenType.NULL) {
             return "";
         }
-        if(this.name == TokenType.NUMBER){
+        if(this.kind == TokenType.NUMBER || this.kind == TokenType.STRING){
             return printNumber(this.literal)
         }else {
             return this.val;
