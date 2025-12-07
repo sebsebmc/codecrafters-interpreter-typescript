@@ -60,11 +60,11 @@ export class Parser {
         case TokenType.BANG:{
           this.pos+=1;
           const inner = this.parse();
-          return {kind: "unary", op: "!",val:inner!, print: () => "! " + inner?.print()}}
+          return {kind: "unary", op: "!",val:inner!, print: () => "(! " + inner?.print()+")"}}
         case TokenType.MINUS:{
           this.pos+=1;
           const inner = this.parse();
-          return {kind: "unary", op: "-", val:inner!, print: () => "- " + inner?.print()}}
+          return {kind: "unary", op: "-", val:inner!, print: () => "(- " + inner?.print()+")"}}
         case TokenType.LEFT_PAREN: {
           this.pos+=1;
           const inner = this.parse();
