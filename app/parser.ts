@@ -16,7 +16,7 @@ class AstTree {
         if(this.left) {
             this.left.print();
         }
-        console.log(this.data.val);
+        console.log(this.data.printValue());
         if(this.right){
             this.right.print();
         }

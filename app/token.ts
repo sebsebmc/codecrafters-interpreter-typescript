@@ -1,3 +1,5 @@
+import { printNumber } from "./util";
+
 export class Token {
     name: TokenType;
     val: string;
@@ -12,12 +14,24 @@ export class Token {
     print() {
         if(this.name != TokenType.NULL) {
             if(this.name == TokenType.NUMBER){
-                console.log(tokenName[this.name], this.val, (this.literal as Number).toLocaleString("en-EN", {useGrouping:false, minimumFractionDigits: 1, maximumFractionDigits:10}))
+                console.log(tokenName[this.name], this.val, printNumber(this.literal))
             }else {
                 console.log(tokenName[this.name], this.val, this.literal ?  this.literal : "null");
             }
         }
     }
+
+    printValue():string {
+        if(this.name == TokenType.NULL) {
+            return "";
+        }
+        if(this.name == TokenType.NUMBER){
+            return printNumber(this.literal)
+        }else {
+            return this.val;
+        }
+    }
+
 }
 
 export enum TokenType {
