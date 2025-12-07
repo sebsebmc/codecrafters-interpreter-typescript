@@ -2,6 +2,7 @@ import fs from "fs";
 
 import lex from "./lexer.js";
 import { exit } from "process";
+import { parse } from "./parser.js";
 
 const args: string[] = process.argv.slice(2); // Skip the first two arguments (node path and script path)
 
@@ -12,26 +13,44 @@ if (args.length < 2) {
 
 const command: string = args[0];
 
-if (command !== "tokenize") {
-  console.error(`Usage: Unknown command: ${command}`);
-  process.exit(1);
+switch(command) {
+  case "tokenize":
+    tokenizeCommand(args[1]);
+    break;
+  case "parse":
+    parseCommand(args[1]);
+    break;
+  default:
+    console.error(`Usage: Unknown command: ${command}`);
+    process.exit(1);
 }
 
-// You can use print statements as follows for debugging, they'll be visible when running tests.
-console.error("Logs from your program will appear here!");
+function tokenizeCommand(filename: string) {
+  const fileContent: string = fs.readFileSync(filename, "utf8");
 
-const filename: string = args[1];
-
-const fileContent: string = fs.readFileSync(filename, "utf8");
-
-if (fileContent.length !== 0) {
-  let {tokens, errors}  = lex(fileContent);
-  for(const t of tokens) {
-    t.print();
+  if (fileContent.length !== 0) {
+    let {tokens, errors}  = lex(fileContent);
+    for(const t of tokens) {
+      t.print();
+    }
+    if(errors){
+      exit(65);
+    }
+  } else {
+    console.log("EOF  null")
   }
-  if(errors){
-    exit(65);
+}
+
+function parseCommand(filename:string) {
+  const fileContent: string = fs.readFileSync(filename, "utf8");
+
+  if (fileContent.length !== 0) {
+    let {tokens, errors}  = lex(fileContent);
+    if(errors) {
+      exit(65);
+    }
+    let tree = parse(tokens);
+    tree.print();
   }
-} else {
-  console.log("EOF  null")
+  
 }
