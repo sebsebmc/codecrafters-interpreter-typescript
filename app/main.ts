@@ -2,7 +2,7 @@ import fs from "fs";
 
 import lex from "./lexer.js";
 import { exit } from "process";
-import { parse } from "./parser.js";
+import { Parser } from "./parser.js";
 
 const args: string[] = process.argv.slice(2); // Skip the first two arguments (node path and script path)
 
@@ -49,8 +49,9 @@ function parseCommand(filename:string) {
     if(errors) {
       exit(65);
     }
-    let tree = parse(tokens);
-    tree.print();
+    let parser = new Parser(tokens);
+    let tree = parser.parse();
+    console.log(tree?.print());
   }
   
 }

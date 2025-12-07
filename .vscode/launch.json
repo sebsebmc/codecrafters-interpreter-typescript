@@ -24,6 +24,16 @@
             "cwd": "${workspaceFolder}",
             "stopOnEntry": false,
             "watchMode": false
+        },{
+            "type": "bun",
+            "internalConsoleOptions": "neverOpen",
+            "request": "launch",
+            "name": "Debug Parse",
+            "program": "./app/main.ts",
+            "args": ["parse", "test.lox"],
+            "cwd": "${workspaceFolder}",
+            "stopOnEntry": false,
+            "watchMode": false
         },
         {
             "type": "bun",

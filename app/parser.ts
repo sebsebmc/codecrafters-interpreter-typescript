@@ -1,32 +1,74 @@
-import lex from './lexer.js'
-import {Token, TokenType} from './token.js'
+import lex from "./lexer.js";
+import { Token, TokenType } from "./token.js";
 
-class AstTree {
-    left: AstTree | null;
-    right: AstTree | null;
-    data: Token;
-
-    constructor(left: AstTree | null, right: AstTree | null, data: Token) {
-        this.left = left;
-        this.right = right;
-        this.data = data;
-    }
-
-    print() {
-        if(this.left) {
-            this.left.print();
-        }
-        console.log(this.data.printValue());
-        if(this.right){
-            this.right.print();
-        }
-    }
+interface ExpressionPrinter {
+  print(): string;
 }
 
-export function parse(ts : Token[]): AstTree {
-    let token = ts.shift();
-    if(token) {
-        return new AstTree(null, null, token);
+interface LiteralExpression extends ExpressionPrinter {
+  kind: "literal";
+  val: number | string | "true" | "false" | "nil";
+}
+
+interface GroupingExpression extends ExpressionPrinter {
+  kind: "group";
+  inner: Expression;
+}
+
+interface UnaryExpression extends ExpressionPrinter {
+  kind: "unary";
+  op: "-" | "!";
+  val: Expression;
+}
+
+interface BinaryExpression extends ExpressionPrinter {
+  kind: "binary";
+  left: Expression;
+  op: Operator;
+  right: Expression;
+}
+
+type Expression =
+  | LiteralExpression
+  | GroupingExpression
+  | UnaryExpression
+  | BinaryExpression;
+
+type Operator = "==" | "!=" | "<" | "<=" | ">" | ">=" | "+" | "-" | "*" | "/";
+
+export class Parser {
+  tokens: Token[];
+  pos: number;
+
+  constructor(ts: Token[]) {
+    this.tokens = ts;
+    this.pos = 0;
+  }
+
+  parse(): Expression | undefined {
+    for (; this.pos < this.tokens.length; this.pos++) {
+      const t = this.tokens[this.pos];
+      switch (t.kind) {
+        case TokenType.NULL:
+          continue;
+        case TokenType.NUMBER:
+        case TokenType.STRING:
+          return { kind: "literal", val: t.val, print: () => t.printValue() };
+        case TokenType.LEFT_PAREN: {
+          this.pos+=1;
+          const inner = this.parse();
+          if (
+            this.pos + 1 < this.tokens.length &&
+            this.tokens[this.pos + 1].kind == TokenType.RIGHT_PAREN
+          ) {
+            return {
+              kind: "group",
+              inner: inner!,
+              print: () => "(group " + inner?.print() + ")",
+            };
+          }
+        }
+      }
     }
-    return new AstTree(null, null, new Token(TokenType.EOF, ""));
+  }
 }

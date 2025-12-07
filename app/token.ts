@@ -25,8 +25,10 @@ export class Token {
         if(this.kind == TokenType.NULL) {
             return "";
         }
-        if(this.kind == TokenType.NUMBER || this.kind == TokenType.STRING){
+        if(this.kind == TokenType.NUMBER){
             return printNumber(this.literal)
+        }else if( this.kind == TokenType.STRING){
+            return this.literal;
         }else {
             return this.val;
         }
