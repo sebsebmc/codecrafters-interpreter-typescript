@@ -57,6 +57,14 @@ export class Parser {
         case TokenType.FALSE:
         case TokenType.NIL:
           return { kind: "literal", val: t.val, print: () => t.printValue() };
+        case TokenType.BANG:{
+          this.pos+=1;
+          const inner = this.parse();
+          return {kind: "unary", op: "!",val:inner!, print: () => "! " + inner?.print()}}
+        case TokenType.MINUS:{
+          this.pos+=1;
+          const inner = this.parse();
+          return {kind: "unary", op: "-", val:inner!, print: () => "- " + inner?.print()}}
         case TokenType.LEFT_PAREN: {
           this.pos+=1;
           const inner = this.parse();
