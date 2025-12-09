@@ -55,7 +55,7 @@ export class Parser {
   private unary(): Expression {
     if (this.tokens[this.pos].kind == TokenType.BANG) {
       this.pos += 1;
-      const inner = this.parse();
+      const inner = this.unary();
       return {
         kind: "unary",
         op: "!",
@@ -64,7 +64,7 @@ export class Parser {
       };
     } else if (this.tokens[this.pos].kind == TokenType.MINUS) {
       this.pos += 1;
-      const inner = this.parse();
+      const inner = this.unary();
       return {
         kind: "unary",
         op: "-",
