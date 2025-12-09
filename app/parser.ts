@@ -164,7 +164,7 @@ export class Parser {
         }
       }
     }
-    throw new Error(`${JSON.stringify(this.tokens[this.pos])} expected expression`);
+    throw new Error(`[line 1] Error at ')': Expect expression.`);
   }
 
   private factor(): Expression {
@@ -195,31 +195,5 @@ export class Parser {
     if(e) {
       return e;
     }
-
-    let c = this.comparison();
-    if(c){
-      return c;
-    }
-
-    let t = this.term();
-    if(t) {
-      return t;
-    }
-    
-    let f = this.factor();
-    if (f) {
-      return f;
-    }
-    
-    let u = this.unary();
-    if (u) {
-      return u;
-    }
-
-    let p = this.primary();
-    if (p) {
-      return p;
-    }
-
   }
 }

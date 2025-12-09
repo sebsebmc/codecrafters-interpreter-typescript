@@ -50,8 +50,12 @@ function parseCommand(filename:string) {
       exit(65);
     }
     let parser = new Parser(tokens);
-    let tree = parser.parse();
-    console.log(tree?.print());
+    try {
+      let tree = parser.parse();
+      console.log(tree?.print());
+    } catch (error) {
+      console.error((error as Error).message)
+    }
   }
   
 }
