@@ -52,6 +52,26 @@ export class Parser {
     return this.tokens[this.pos + 1];
   }
 
+  // term -> factor ( ( "-" | "+" ) factor )* ;
+  private term(): Expression {
+    let f = this.factor();
+    while (this.tokens[this.pos].kind == TokenType.PLUS ||
+      this.tokens[this.pos].kind == TokenType.MINUS) {
+        let op = this.tokens[this.pos].val;
+        this.pos += 1;
+        let right = this.factor();
+        let repr = f.print();
+        f = {
+          kind:"binary",
+          op: op as Operator,
+          left: f,
+          right: right,
+          print: () => `(${op} ${repr} ${right.print()})`
+        }
+    }
+    return f;
+  }
+
   private unary(): Expression {
     if (this.tokens[this.pos].kind == TokenType.BANG) {
       this.pos += 1;
@@ -115,7 +135,7 @@ export class Parser {
       let operator = this.tokens[this.pos].val;
       this.pos += 1;
       let u2 = this.unary();
-      let repr = u?.print();
+      let repr = u.print();
       u = {
         kind: "binary",
         op: operator as Operator,
@@ -129,6 +149,11 @@ export class Parser {
 
   parse(): Expression | undefined {
     let stack: Expression[] = [];
+
+    let t = this.term();
+    if(t) {
+      return t;
+    }
     
     let f = this.factor();
     if (f) {
