@@ -52,6 +52,25 @@ export class Parser {
     return this.tokens[this.pos];
   }
 
+  private equality(): Expression {
+    let c = this.comparison();
+    while(this.tokens[this.pos].kind == TokenType.BANG_EQUAL ||
+      this.tokens[this.pos].kind == TokenType.EQUAL_EQUAL) {
+        let op = this.tokens[this.pos].val;
+        this.pos += 1;
+        let right = this.comparison();
+        let repr = c.print();
+        c = {
+          kind: "binary",
+          op: op as Operator,
+          left: c,
+          right: right,
+          print: () => `(${op} ${repr} ${right.print()})`
+        }
+    }
+    return c;
+  }
+
   // comparison -> term ( ( ">" | ">=" | "<" | "<=" ) term )* ;
   private comparison():Expression {
     let t = this.term();
@@ -171,6 +190,11 @@ export class Parser {
 
   parse(): Expression | undefined {
     let stack: Expression[] = [];
+
+    let e = this.equality();
+    if(e) {
+      return e;
+    }
 
     let c = this.comparison();
     if(c){
