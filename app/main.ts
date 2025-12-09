@@ -55,6 +55,7 @@ function parseCommand(filename:string) {
       console.log(tree?.print());
     } catch (error) {
       console.error((error as Error).message)
+      exit(65);
     }
   }
   
