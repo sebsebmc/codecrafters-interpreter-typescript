@@ -41,45 +41,109 @@ export class Parser {
   pos: number;
 
   constructor(ts: Token[]) {
-    this.tokens = ts;
+    this.tokens = ts.filter((t) => t.kind != TokenType.NULL);
     this.pos = 0;
   }
 
-  parse(): Expression | undefined {
-    for (; this.pos < this.tokens.length; this.pos++) {
-      const t = this.tokens[this.pos];
-      switch (t.kind) {
-        case TokenType.NULL:
-          continue;
-        case TokenType.NUMBER:
-        case TokenType.STRING:
-        case TokenType.TRUE:
-        case TokenType.FALSE:
-        case TokenType.NIL:
-          return { kind: "literal", val: t.val, print: () => t.printValue() };
-        case TokenType.BANG:{
-          this.pos+=1;
-          const inner = this.parse();
-          return {kind: "unary", op: "!",val:inner!, print: () => "(! " + inner?.print()+")"}}
-        case TokenType.MINUS:{
-          this.pos+=1;
-          const inner = this.parse();
-          return {kind: "unary", op: "-", val:inner!, print: () => "(- " + inner?.print()+")"}}
-        case TokenType.LEFT_PAREN: {
-          this.pos+=1;
-          const inner = this.parse();
-          if (
-            this.pos + 1 < this.tokens.length &&
-            this.tokens[this.pos + 1].kind == TokenType.RIGHT_PAREN
-          ) {
-            return {
-              kind: "group",
-              inner: inner!,
-              print: () => "(group " + inner?.print() + ")",
-            };
-          }
+  private peek(): Token | undefined {
+    if (this.pos + 1 >= this.tokens.length) {
+      return undefined;
+    }
+    return this.tokens[this.pos + 1];
+  }
+
+  private unary(): Expression {
+    if (this.tokens[this.pos].kind == TokenType.BANG) {
+      this.pos += 1;
+      const inner = this.parse();
+      return {
+        kind: "unary",
+        op: "!",
+        val: inner!,
+        print: () => "(! " + inner?.print() + ")",
+      };
+    } else if (this.tokens[this.pos].kind == TokenType.MINUS) {
+      this.pos += 1;
+      const inner = this.parse();
+      return {
+        kind: "unary",
+        op: "-",
+        val: inner!,
+        print: () => "(- " + inner?.print() + ")",
+      };
+    }
+
+    return this.primary();
+  }
+
+  // primary expressions are literals or parenthesis
+  private primary(): Expression {
+    const t = this.tokens[this.pos];
+    switch (t.kind) {
+      case TokenType.NUMBER:
+      case TokenType.STRING:
+      case TokenType.TRUE:
+      case TokenType.FALSE:
+      case TokenType.NIL:
+        this.pos += 1;
+        return { kind: "literal", val: t.val, print: () => t.printValue() };
+      case TokenType.LEFT_PAREN: {
+        this.pos += 1;
+        const inner = this.parse();
+        if (
+          this.pos + 1 < this.tokens.length &&
+          this.tokens[this.pos].kind == TokenType.RIGHT_PAREN
+        ) {
+          this.pos += 1;
+          return {
+            kind: "group",
+            inner: inner!,
+            print: () => "(group " + inner?.print() + ")",
+          };
         }
       }
     }
+    throw new Error(`${JSON.stringify(this.tokens[this.pos])} expected expression`);
+  }
+
+  private factor(): Expression {
+    let u = this.unary();
+    while (
+      this.tokens[this.pos].kind == TokenType.SLASH ||
+      this.tokens[this.pos].kind == TokenType.STAR
+    ) {
+      let operator = this.tokens[this.pos].val;
+      this.pos += 1;
+      let u2 = this.unary();
+      let repr = u?.print();
+      u = {
+        kind: "binary",
+        op: operator as Operator,
+        left: u,
+        right: u2,
+        print: () => `(${operator} ${repr} ${u2?.print()})`,
+      };
+    }
+    return u;
+  }
+
+  parse(): Expression | undefined {
+    let stack: Expression[] = [];
+    
+    let f = this.factor();
+    if (f) {
+      return f;
+    }
+    
+    let u = this.unary();
+    if (u) {
+      return u;
+    }
+
+    let p = this.primary();
+    if (p) {
+      return p;
+    }
+
   }
 }
