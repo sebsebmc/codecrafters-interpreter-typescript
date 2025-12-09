@@ -46,10 +46,32 @@ export class Parser {
   }
 
   private peek(): Token | undefined {
-    if (this.pos + 1 >= this.tokens.length) {
+    if (this.pos >= this.tokens.length) {
       return undefined;
     }
-    return this.tokens[this.pos + 1];
+    return this.tokens[this.pos];
+  }
+
+  // comparison -> term ( ( ">" | ">=" | "<" | "<=" ) term )* ;
+  private comparison():Expression {
+    let t = this.term();
+    let cur = this.tokens[this.pos];
+    while(cur.kind == TokenType.GREATER || cur.kind == TokenType.GREATER_EQUAL
+      || cur.kind == TokenType.LESS || cur.kind== TokenType.LESS_EQUAL) {
+        let op = this.tokens[this.pos].val;
+        this.pos += 1;
+        let right = this.term();
+        let repr = t.print();
+        t = {
+          kind: "binary",
+          op: op as Operator,
+          left: t,
+          right: right,
+          print: () => `(${op} ${repr} ${right.print()})`
+        }
+        cur = this.tokens[this.pos];
+      }
+      return t;
   }
 
   // term -> factor ( ( "-" | "+" ) factor )* ;
@@ -149,6 +171,11 @@ export class Parser {
 
   parse(): Expression | undefined {
     let stack: Expression[] = [];
+
+    let c = this.comparison();
+    if(c){
+      return c;
+    }
 
     let t = this.term();
     if(t) {
